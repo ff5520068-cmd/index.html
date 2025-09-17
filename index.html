@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peringatan Keamanan!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: #000;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .warning-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #ff0000, #800000);
+            text-align: center;
+            padding: 20px;
+            animation: pulseBackground 2s infinite alternate;
+        }
+        
+        .virus-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: shake 0.5s infinite alternate;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .warning-text {
+            font-size: 18px;
+            margin-bottom: 25px;
+            max-width: 90%;
+            line-height: 1.5;
+        }
+        
+        .progress-container {
+            width: 80%;
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff0000, #ff8c00);
+            border-radius: 10px;
+            animation: progress 30s linear forwards;
+        }
+        
+        .file-list {
+            width: 80%;
+            text-align: left;
+            margin: 15px 0;
+            height: 150px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .file-item {
+            padding: 5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fileDelete 2s infinite;
+        }
+        
+        .button {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .remove-button {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .cancel-button {
+            background: #f44336;
+            color: white;
+        }
+        
+        .button:active {
+            transform: scale(0.95);
+        }
+        
+        .notification {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            padding: 10px;
+            border-radius: 5px;
+            animation: notification 3s infinite;
+            display: none;
+        }
+        
+        .countdown {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #fff;
+            text-shadow: 0 0 10px #ff0000;
+        }
+        
+        /* Animations */
+        @keyframes pulseBackground {
+            0% { background: linear-gradient(45deg, #ff0000, #800000); }
+            100% { background: linear-gradient(45deg, #cc0000, #600000); }
+        }
+        
+        @keyframes shake {
+            0% { transform: translateX(-5px); }
+            100% { transform: translateX(5px); }
+        }
+        
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        @keyframes fileDelete {
+            0% { opacity: 1; transform: translateX(0); }
+            100% { opacity: 0; transform: translateX(-100px); }
+        }
+        
+        @keyframes notification {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Efek glitch */
+        .glitch-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmMDAiIG9wYWNpdHk9IjAuMSI+PC9yZWN0Pjwvc3ZnPg==');
+            pointer-events: none;
+            opacity: 0;
+            animation: glitch 5s infinite;
+            mix-blend-mode: overlay;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { opacity: 0; }
+            10%, 80% { opacity: 0.1; }
+            15%, 60% { opacity: 0.3; transform: translateX(5px); }
+            40%, 90% { opacity: 0.2; transform: translateX(-5px); }
+        }
+        
+        /* Tampilan ponsel */
+        @media (min-width: 768px) {
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: #333;
+            }
+            
+            .phone-frame {
+                width: 360px;
+                height: 740px;
+                background: #222;
+                border-radius: 40px;
+                padding: 20px;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+            }
+            
+            .phone-notch {
+                position: absolute;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 50%;
+                height: 25px;
+                background: #222;
+                border-bottom-left-radius: 15px;
+                border-bottom-right-radius: 15px;
+                z-index: 10;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="warning-container">
+            <div class="glitch-effect"></div>
+            
+            <div class="virus-icon">⚠️</div>
+            <h1>PERINGATAN VIRUS DETECTED!</h1>
+            
+            <p class="warning-text">
+                Virus Trojan:AndroidOS/DangerousMalware terdeteksi di perangkat Anda. 
+                File sistem penting telah terinfeksi.
+            </p>
+            
+            <div class="countdown" id="countdown">00:30</div>
+            
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            
+            <p>Memindai dan menghapus file berbahaya...</p>
+            
+            <div class="file-list">
+                <div class="file-item">Menghapus system32/android...</div>
+                <div class="file-item">Menginfeksi gallery/photo.jpg...</div>
+                <div class="file-item">Mencuri data kontak...</div>
+                <div class="file-item">Mengakses informasi banking...</div>
+                <div class="file-item">Mengupload data pribadi...</div>
+            </div>
+            
+            <div>
+                <button class="button remove-button" onclick="removeVirus()">HAPUS VIRUS</button>
+                <button class="button cancel-button" onclick="cancelProcess()">BATAL</button>
+            </div>
+            
+            <div class="notification" id="notification">
+                Virus menyebar! 75% perangkat terinfeksi.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Timer countdown
+        let timeLeft = 30;
+        const countdownElement = document.getElementById('countdown');
+        const notification = document.getElementById('notification');
+        
+        function startCountdown() {
+            const timer = setInterval(() => {
+                if(timeLeft <= 0) {
+                    clearInterval(timer);
+                    countdownElement.textContent = "00:00";
+                    document.body.innerHTML = '<div class="warning-container"><h1>PERANGKAT ANDA TELAH DIBRICK!</h1><p>Silakan hubungi layanan servis untuk memperbaiki perangkat.</p></div>';
+                } else {
+                    countdownElement.textContent = `00:${timeLeft.toString().padStart(2, '0')}`;
+                    timeLeft--;
+                    
+                    // Tampilkan notifikasi acak
+                    if (Math.random() > 0.7) {
+                        showRandomNotification();
+                    }
+                }
+            }, 1000);
+        }
+        
+        function showRandomNotification() {
+            const messages = [
+                "Virus menyebar! 75% perangkat terinfeksi.",
+                "Data banking telah dicuri!",
+                "Kontak terhapus: 23%",
+                "Foto pribadi sedang diunggah...",
+                "Menginstal malware tambahan..."
+            ];
+            
+            notification.textContent = messages[Math.floor(Math.random() * messages.length)];
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        function removeVirus() {
+            document.querySelector('.warning-container').innerHTML = `
+                <h1>MENGHAPUS VIRUS...</h1>
+                <p>Jangan matikan perangkat!</p>
+                <div class="progress-container">
+                    <div class="progress-bar" style="animation: progress 10s linear forwards;"></div>
+                </div>
+                <p>Proses mungkin memakan waktu beberapa menit.</p>
+            `;
+            
+            setTimeout(() => {
+                document.querySelector('.warning-container').innerHTML = `
+                    <h1 style="color: #4CAF50;">BERHASIL!</h1>
+                    <p>Virus telah berhasil dihapus dari perangkat Anda.</p>
+                    <p>Disarankan untuk restart perangkat.</p>
+                    <button class="button remove-button" onclick="location.reload()">OK</button>
+                `;
+            }, 10000);
+        }
+        
+        function cancelProcess() {
+            // Tombol batal tidak berfungsi dengan baik
+            if (Math.random() > 0.5) {
+                document.body.style.transform = 'rotate(180deg)';
+                setTimeout(() => {
+                    document.body.style.transform = 'rotate(0deg)';
+                }, 500);
+            } else {
+                const buttons = document.querySelectorAll('.button');
+                buttons.forEach(button => {
+                    button.style.display = 'none';
+                });
+                
+                setTimeout(() => {
+                    buttons.forEach(button => {
+                        button.style.display = 'inline-block';
+                    });
+                }, 2000);
+            }
+        }
+        
+        // Mulai countdown saat halaman dimuat
+        window.onload = startCountdown;
+    </script>
+</body>
+</html>
